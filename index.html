@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Littleover Case File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: a revision investigation for Year 10/11, clear and lively
+   IDEA a school incident case board: clues pinned up, each unlocked by solving an activity
+   PICTURE the case board of four clue cards, locked then revealed, at the top
+   COLOUR white ground, ink #13202e, alert red #c62d3a leading, teal #0e8c7f for correct
+   TYPE Archivo 800 display + Inter text
+   LAYOUT red band with title and the 4-card board; activity links; one band per activity; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--ink:light-dark(#13202e,#e8edf2);--soft:light-dark(#5a6878,#a3b0bd);--red:#c62d3a;--redd:light-dark(#a51f2c,#e5576a);--ok:light-dark(#0b7a6f,#3cc6b4);--bad:light-dark(#b4381a,#ff8a65);--panel:light-dark(#f3f5f8,#18212b);--line:light-dark(#d7dde4,#2b3743);--chip:light-dark(#ffffff,#1e2934)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--red);color:#fff}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+.hero p{margin:10px 0 0;max-width:62ch;font-size:17px;color:#ffe3e6}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.clue{position:relative;background:#fff;color:#13202e;border-radius:10px;padding:22px 18px 18px;min-height:168px;box-shadow:0 3px 0 #8e1a25;transform:rotate(var(--r));transition:transform .3s}
+.clue:before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#13202e;box-shadow:inset -3px -3px 0 #3c4b5a}
+.clue h3{font-size:15px;color:var(--red);margin-bottom:8px}
+.clue p{margin:0;font-weight:600;font-size:16px;line-height:1.4}
+.clue.locked{background:#f6d6da;color:#6b2a32}
+.clue.locked p{font-weight:500}
+.clue svg{width:34px;height:34px;display:block;margin-bottom:6px}
+.progress{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:600}
+.meter{flex:1 1 240px;height:12px;background:#8e1a25;border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center;gap:8px}
+nav a.done{border-color:var(--ok);color:var(--ok)}
+section{border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+.lead{color:var(--soft);margin:8px 0 22px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card p{margin:0 0 10px}
+select{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+select:focus,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button.picked-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.picked-bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:10px;font-size:15px;font-weight:500}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ok-edge{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.bad-edge{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.score{font-weight:700}
+.tag{font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px}
+.mal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.hints li{margin-bottom:8px;font-weight:500}
+.hints li.hide{color:var(--soft);font-style:italic;font-weight:400}
+.shop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);margin-bottom:8px;cursor:pointer;min-height:48px}
+.item input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.item span{flex:1}
+.item b{white-space:nowrap}
+.purse{font-family:Archivo,sans-serif;font-size:44px;font-weight:800;line-height:1}
+.routes li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.routes{padding:0;margin:12px 0 0}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--bad);flex:none}
+.dot.on{background:var(--ok)}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--soft)}
+.final{background:var(--ink);color:var(--bg)}
+.final h2{color:var(--bg)}
+.final .card{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent);color:var(--bg)}
+.small{font-size:14px;color:var(--soft)}
+.final .small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+@media(max-width:860px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.mal,.shop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.board{gap:12px}.clue{min-height:140px;--r:0deg!important}td,th{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){.clue,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <h1>Breach at Littleover Community School</h1>
+    <p>Staff can't log in, every file is locked and a ransom note is on screen. You're the security team. Solve each activity to unlock a clue, then work out how the attack happened.</p>
+    <div class="board" id="board"></div>
+    <div class="progress"><span id="ptext">0 of 4 clues found</span><div class="meter"><i id="pbar"></i></div><button id="reset" style="background:transparent;color:#fff;border-color:#f3a4ad">Start again</button></div>
+  </div>
+</header>
+<nav aria-label="Activities"><div class="wrap" id="nav"></div></nav>
+
+<section class="band" id="threats"><div class="wrap">
+  <div class="tag">Activity 1 · unlocks clue 1</div>
+  <h2>Match the threat to the castle story</h2>
+  <p class="lead">Think of the school as a castle. Choose the cyber security threat that each story describes.</p>
+  <div class="grid2" id="sortGrid"></div>
+  <div class="row"><button class="go" id="sortCheck">Check my answers</button><span class="score" id="sortScore"></span></div>
+</div></section>
+
+<section class="band" id="scams"><div class="wrap">
+  <div class="tag">Activity 2 · unlocks clue 2</div>
+  <h2>Spot the scam</h2>
+  <p class="lead">Which social engineering trick is each one? Get all four right to unlock the clue.</p>
+  <div class="grid2" id="scamGrid"></div>
+  <div class="row"><span class="score" id="scamScore"></span></div>
+</div></section>
+
+<section class="band" id="malware"><div class="wrap">
+  <div class="tag">Activity 3 · unlocks clue 3</div>
+  <h2>Which malware am I?</h2>
+  <p class="lead">Reveal one hint at a time. Fewer hints means more points. Score 10 or more across the five rounds to unlock the clue.</p>
+  <div class="mal">
+    <div class="card"><div class="tag" id="malRound"></div><ol class="hints" id="malHints"></ol><button id="malHint">Show another hint</button></div>
+    <div class="card"><p><b>Your answer</b></p><div class="opts" id="malOpts"></div><div class="fb" id="malFb"></div><div class="row"><button class="go" id="malNext" disabled>Next round</button><span class="score" id="malScore"></span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="defend"><div class="wrap">
+  <div class="tag">Activity 4 · plan</div>
+  <h2>Defend the castle: spend 10 tokens</h2>
+  <p class="lead">Choose defences for Littleover Community School. Watch which attack routes you block. There's no single right answer; be ready to explain your choices.</p>
+  <div class="shop">
+    <div id="shop"></div>
+    <div class="card"><div class="small">Tokens left</div><div class="purse" id="purse">10</div><ul class="routes" id="routes"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="match"><div class="wrap">
+  <div class="tag">Activity 5 · unlocks clue 4</div>
+  <h2>Match the threat to the best defence</h2>
+  <p class="lead">Now use the technical words. Pick the best prevention for each threat.</p>
+  <table class="stack"><thead><tr><th>Threat</th><th>Best prevention</th></tr></thead><tbody id="matchBody"></tbody></table>
+  <div class="row"><button class="go" id="matchCheck">Check my answers</button><span class="score" id="matchScore"></span></div>
+</div></section>
+
+<section class="band final" id="solve"><div class="wrap">
+  <h2>Solve the case</h2>
+  <p class="lead small" id="solveLead">Unlock all four clues to open the case summary.</p>
+  <div class="grid2" id="solveBody"></div>
+</div></section>
+
+<script>
+{
+const CLUES=[
+ "The school's server had not been updated for 8 months.",
+ "The office got an email from \"IT Support\" asking staff to log in through a link.",
+ "The link downloaded a \"timetable update\" that locked every file and showed a ransom note.",
+ "Staff passwords were \"Littleover1\" and there was no two-factor authentication."
+];
+const THREATS=["Social engineering","Malicious code (malware)","Pharming","Weak and default passwords","Misconfigured access rights","Removable media","Unpatched or outdated software"];
+const STORIES=[
+ ["A stranger hands the guard a gift box with a spy hidden inside.",5],
+ ["Someone sweet-talks the guard into opening the gate.",0],
+ ["A thief gets in hidden inside a delivery.",1],
+ ["Someone swaps the road signs so visitors walk to a fake castle.",2],
+ ["The key to the main door is left under the doormat.",3],
+ ["The kitchen boy has a key to the treasure room, though he never needs it.",4],
+ ["A crack in the wall was spotted months ago, but nobody fixed it.",6]
+];
+const SCAM_OPTS=["Blagging","Phishing","Shouldering","Pharming"];
+const SCAMS=[
+ ["The phone call","\"Hi, it's IT support. We're fixing your account. Can you read me your password?\"",0,"Blagging: an invented story to persuade someone to hand over information."],
+ ["The email","From security@PayPaI.com: \"Your account is locked. Click here within 1 hour.\"",1,"Phishing: a fake message that looks like it comes from a trusted source. Spot the capital I and the rush."],
+ ["The library","Someone stands close behind a pupil while they type their password.",2,"Shouldering: watching someone enter a PIN or password to steal it."],
+ ["The shop","You type the right web address, but the shop looks odd and the prices are strange.",3,"Pharming: you're redirected to a fake website even though you typed the correct address."]
+];
+const MAL_OPTS=["Virus","Worm","Trojan","Spyware","Ransomware"];
+const MAL=[
+ [4,["I usually arrive with something else.","Once I'm in, you can't open your files.","I want money before I give them back: I encrypt them."]],
+ [1,["You don't have to click anything for me to spread.","I copy myself again and again.","I travel across a network on my own."]],
+ [2,["I look friendly and useful.","You install me yourself, thinking I'm a game or an update.","I'm named after a wooden horse."]],
+ [3,["You probably won't notice me.","I watch what you type.","I send your usernames and passwords to an attacker."]],
+ [0,["I hide inside another file.","I only spread when that file is run or shared.","I'm the type people wrongly use for all malware."]]
+];
+const SHOP=[["Automatic software updates",1,[0]],["Two-factor authentication",2,[4]],["CAPTCHA on the login page",1,[4]],["Staff training on phishing",3,[1]],["Penetration test",4,[0,4]],["Biometric door locks",3,[]],["Anti-malware software",2,[2]],["Offline backups",2,[3]]];
+const ROUTES=["Unpatched server","Phishing email","Trojan download","Files held to ransom","Guessable passwords"];
+const MATCH=[["Phishing","Staff training and email filtering"],["Weak passwords, brute force","Password policy, 2FA, limited attempts"],["Unpatched software","Automatic software updates"],["SQL injection","Input sanitisation"],["Stolen device or intercepted data","Encryption"],["Misconfigured access rights","Only the access each user needs"],["Removable media","Block or scan USB devices"],["Unknown vulnerabilities","Penetration testing"]];
+const NAV=[["threats","1 Threats"],["scams","2 Scams"],["malware","3 Malware"],["defend","4 Defend"],["match","5 Match"],["solve","Solve"]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const shuffle=(a,seed)=>{let s=seed;const r=a.slice();for(let i=r.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r};
+let st={clues:[0,0,0,0],sort:{},scam:{},mal:{round:0,hints:1,score:0,answered:false},shop:[],match:{}};
+try{const saved=JSON.parse(localStorage.getItem("hillside")||"null");if(saved&&saved.clues)st=Object.assign(st,saved)}catch(e){}
+const save=()=>{try{localStorage.setItem("hillside",JSON.stringify(st))}catch(e){}};
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+function board(){
+  const rot=[-1.5,1,-.6,1.4];
+  $("board").innerHTML=CLUES.map((c,i)=>st.clues[i]
+    ?`<div class="clue" style="--r:${rot[i]}deg"><h3>Clue ${i+1}</h3><p>${esc(c)}</p></div>`
+    :`<div class="clue locked" style="--r:${rot[i]}deg">${LOCK}<h3>Clue ${i+1} locked</h3><p>Complete activity ${i===3?5:i+1} to unlock.</p></div>`).join("");
+  const n=st.clues.reduce((a,b)=>a+b,0);
+  $("ptext").textContent=`${n} of 4 clues found`;
+  $("pbar").style.width=n*25+"%";
+  const done={threats:st.clues[0],scams:st.clues[1],malware:st.clues[2],defend:st.shop.length>0,match:st.clues[3],solve:n===4};
+  $("nav").innerHTML=NAV.map(([id,l])=>`<a href="#${id}" class="${done[id]?"done":""}">${done[id]?"✓ ":""}${l}</a>`).join("");
+  solve(n);
+}
+function unlock(i){if(!st.clues[i]){st.clues[i]=1;save();board()}}
+
+/* Activity 1 */
+function sortRender(){
+  const opts='<option value="">Choose a threat…</option>'+THREATS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join("");
+  $("sortGrid").innerHTML=STORIES.map((s,i)=>`<div class="card" id="sc${i}"><p>${esc(s[0])}</p><select id="sort${i}" aria-label="Threat for story ${i+1}">${opts}</select></div>`).join("");
+  STORIES.forEach((s,i)=>{const el=$("sort"+i);if(st.sort[i]!==undefined)el.value=st.sort[i];el.onchange=()=>{st.sort[i]=el.value;save();$("sc"+i).className="card"}});
+}
+$("sortCheck").onclick=()=>{
+  let ok=0;STORIES.forEach((s,i)=>{const v=$("sort"+i).value;const good=v!==""&&+v===s[1];if(good)ok++;$("sc"+i).className="card "+(v===""?"":good?"ok-edge":"bad-edge")});
+  $("sortScore").textContent=ok===7?"7 out of 7. Clue 1 unlocked!":`${ok} out of 7 correct. Change the red ones and check again.`;
+  if(ok===7)unlock(0);
+};
+
+/* Activity 2 */
+function scamRender(){
+  $("scamGrid").innerHTML=SCAMS.map((s,i)=>`<div class="card"><p><b>${i+1}. ${esc(s[0])}</b></p><p>${esc(s[1])}</p><div class="opts">${SCAM_OPTS.map((o,j)=>`<button data-s="${i}" data-o="${j}">${o}</button>`).join("")}</div><div class="fb" id="sf${i}"></div></div>`).join("");
+  document.querySelectorAll("#scamGrid button").forEach(b=>b.onclick=()=>{st.scam[b.dataset.s]=+b.dataset.o;save();scamShow()});
+  scamShow();
+}
+function scamShow(){
+  let ok=0;
+  SCAMS.forEach((s,i)=>{
+    const pick=st.scam[i];
+    document.querySelectorAll(`#scamGrid button[data-s="${i}"]`).forEach(b=>{b.className=pick===undefined||+b.dataset.o!==pick?"":pick===s[2]?"picked-ok":"picked-bad"});
+    const fb=$("sf"+i);
+    if(pick===undefined){fb.textContent="";fb.className="fb"}
+    else if(pick===s[2]){ok++;fb.textContent="Correct. "+s[3];fb.className="fb ok"}
+    else{fb.textContent="Not quite. Look for the clue in the wording and try again.";fb.className="fb bad"}
+  });
+  $("scamScore").textContent=ok===4?"4 out of 4. Clue 2 unlocked!":`${ok} out of 4 correct`;
+  if(ok===4)unlock(1);
+}
+
+/* Activity 3 */
+function malRender(){
+  const m=st.mal;
+  if(m.round>=MAL.length){
+    $("malRound").textContent="All rounds done";
+    $("malHints").innerHTML=`<li>You scored ${m.score} out of 15.</li>`;
+    $("malOpts").innerHTML="";$("malHint").disabled=true;$("malNext").disabled=false;$("malNext").textContent="Play again";
+    $("malFb").textContent=m.score>=10?"Clue 3 unlocked!":"You need 10 to unlock clue 3. Play again.";$("malFb").className="fb "+(m.score>=10?"ok":"bad");
+    $("malScore").textContent="";
+    return;
+  }
+  const [ans,hints]=MAL[m.round];
+  $("malRound").textContent=`Round ${m.round+1} of 5 · worth ${4-m.hints} point${4-m.hints===1?"":"s"}`;
+  $("malHints").innerHTML=hints.map((h,i)=>i<m.hints?`<li>${esc(h)}</li>`:`<li class="hide">Hidden hint</li>`).join("");
+  $("malHint").disabled=m.answered||m.hints>=3;
+  $("malOpts").innerHTML=MAL_OPTS.map((o,j)=>`<button data-o="${j}" ${m.answered?"disabled":""} class="${m.answered&&j===ans?"picked-ok":m.answered&&j===m.pick?"picked-bad":""}">${o}</button>`).join("");
+  document.querySelectorAll("#malOpts button").forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.o;
+    if(j===ans){m.answered=true;m.pick=j;m.score+=4-m.hints;$("malFb").textContent=`Correct: it's ${MAL_OPTS[ans].toLowerCase()}.`;$("malFb").className="fb ok"}
+    else if(m.hints<3){m.hints++;$("malFb").textContent=`Not ${MAL_OPTS[j].toLowerCase()}. Here's another hint.`;$("malFb").className="fb bad"}
+    else{m.answered=true;m.pick=j;$("malFb").textContent=`It was ${MAL_OPTS[ans].toLowerCase()}.`;$("malFb").className="fb bad"}
+    save();malRender();
+  });
+  $("malNext").disabled=!m.answered;$("malNext").textContent="Next round";
+  $("malScore").textContent=`Score: ${m.score}`;
+}
+$("malHint").onclick=()=>{if(st.mal.hints<3){st.mal.hints++;save();$("malFb").textContent="";malRender()}};
+$("malNext").onclick=()=>{
+  const m=st.mal;
+  if(m.round>=MAL.length){st.mal={round:0,hints:1,score:0,answered:false}}
+  else{m.round++;m.hints=1;m.answered=false;m.pick=undefined;if(m.round>=MAL.length&&m.score>=10)unlock(2)}
+  $("malFb").textContent="";save();malRender();
+};
+
+/* Activity 4 */
+function shopRender(){
+  $("shop").innerHTML=SHOP.map((s,i)=>`<label class="item"><input type="checkbox" id="buy${i}" ${st.shop.includes(i)?"checked":""}><span>${esc(s[0])}</span><b>${s[1]} token${s[1]>1?"s":""}</b></label>`).join("");
+  SHOP.forEach((s,i)=>{$("buy"+i).onchange=e=>{
+    const spent=st.shop.reduce((a,k)=>a+SHOP[k][1],0);
+    if(e.target.checked){if(spent+s[1]>10){e.target.checked=false;return}st.shop.push(i)}
+    else st.shop=st.shop.filter(k=>k!==i);
+    save();shopShow();board();
+  }});
+  shopShow();
+}
+function shopShow(){
+  const spent=st.shop.reduce((a,k)=>a+SHOP[k][1],0);
+  $("purse").textContent=10-spent;
+  SHOP.forEach((s,i)=>{const el=$("buy"+i);el.disabled=!el.checked&&spent+s[1]>10});
+  const cov=new Set(st.shop.flatMap(k=>SHOP[k][2]));
+  $("routes").innerHTML=ROUTES.map((r,i)=>`<li><span class="dot ${cov.has(i)?"on":""}"></span>${esc(r)}: <b>${cov.has(i)?"blocked":"open"}</b></li>`).join("")+`<li class="small">${cov.size} of 5 attack routes blocked</li>`;
+}
+
+/* Activity 5 */
+const DEF=shuffle(MATCH.map(m=>m[1]),7);
+function matchRender(){
+  const opts='<option value="">Choose a defence…</option>'+DEF.map(d=>`<option>${esc(d)}</option>`).join("");
+  $("matchBody").innerHTML=MATCH.map((m,i)=>`<tr id="mr${i}"><td><b>${esc(m[0])}</b></td><td><select id="m${i}" aria-label="Defence for ${esc(m[0])}">${opts}</select></td></tr>`).join("");
+  MATCH.forEach((m,i)=>{const el=$("m"+i);if(st.match[i])el.value=st.match[i];el.onchange=()=>{st.match[i]=el.value;save();el.className=""}});
+}
+$("matchCheck").onclick=()=>{
+  let ok=0;MATCH.forEach((m,i)=>{const el=$("m"+i);const good=el.value===m[1];if(good)ok++;el.className=el.value===""?"":good?"ok-edge":"bad-edge"});
+  $("matchScore").textContent=ok===8?"8 out of 8. Clue 4 unlocked!":`${ok} out of 8 correct. Fix the red ones and check again.`;
+  if(ok===8)unlock(3);
+};
+
+/* Solve */
+function solve(n){
+  if(n<4){$("solveLead").textContent=`Unlock all four clues to open the case summary. ${4-n} to go.`;$("solveBody").innerHTML="";return}
+  $("solveLead").textContent="Case open. Talk it through with your group, then answer the 6-mark question on Teams.";
+  $("solveBody").innerHTML=[
+   ["Write the attack story","Put the four clues in the order they happened. Name the threat at each step: social engineering, malware, weak passwords, unpatched software."],
+   ["Choose three fixes","Pick the three defences that would have stopped this attack. For each one, say which clue it stops and why."]
+  ].map(c=>`<div class="card"><p><b>${c[0]}</b></p><p>${c[1]}</p></div>`).join("");
+}
+
+$("reset").onclick=()=>{st={clues:[0,0,0,0],sort:{},scam:{},mal:{round:0,hints:1,score:0,answered:false},shop:[],match:{}};save();sortRender();scamRender();malRender();shopRender();matchRender();board();$("sortScore").textContent="";$("matchScore").textContent="";$("malFb").textContent=""};
+
+sortRender();scamRender();malRender();shopRender();matchRender();board();
+}
+</script>
+</body>
+</html>
